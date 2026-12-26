@@ -24,33 +24,25 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Prepare web files (www)
+      - name: Prepare isolated web bundle
         run: |
-          echo "Repository files:"
-          ls -la
-          rm -rf www
-          mkdir -p www
-          INDEX_FILE=$(find . -maxdepth 3 -name "index.html" -not -path "./node_modules/*" -not -path "./android/*" -not -path "./dist/*" -not -path "./www/*" | head -n 1)
-          if [ -z "$INDEX_FILE" ]; then
-            echo "ERROR: index.html not found in repository. Please push the project files from AI Studio to GitHub first."
-            exit 1
-          fi
-          echo "Using: $INDEX_FILE"
-          cp "$INDEX_FILE" www/index.html
-          if [ -d public ]; then
-            cp -r public/* www/ 2>/dev/null || true
-          fi
+          rm -rf cap-build
+          mkdir -p cap-build/www
+          cp index.html cap-build/www/index.html
+          for f in manifest.webmanifest sw.js icon.svg icon-maskable.svg pwa-192x192.png pwa-512x512.png pwa-maskable-512x512.png apple-touch-icon.png; do
+            if [ -f "public/$f" ]; then
+              cp "public/$f" "cap-build/www/$f"
+            fi
+          done
+          ls -lh cap-build/www
 
-      - name: Setup Capacitor & Android project
+      - name: Setup Capacitor Android project
+        working-directory: cap-build
         run: |
-          if [ ! -f package.json ]; then
-            npm init -y
-          fi
+          npm init -y > /dev/null
           node -e "const fs=require('fs'); fs.writeFileSync('capacitor.config.json', JSON.stringify({appId:'com.bajrangfit.app', appName:'BajrangFit', webDir:'www'}, null, 2));"
-          npm install --no-save @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
-          if [ ! -d android ]; then
-            npx cap add android
-          fi
+          npm install --no-audit --no-fund @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npx cap add android
           npx cap sync android
 
       - name: Configure Android SDK
@@ -60,19 +52,21 @@ jobs:
             SDK_PATH="/usr/local/lib/android/sdk"
           fi
           echo "Using Android SDK: $SDK_PATH"
-          echo "sdk.dir=$SDK_PATH" > android/local.properties
-          if [ -x "$SDK_PATH/cmdline-tools/latest/bin/sdkmanager" ]; then
-            yes | "$SDK_PATH/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          echo "sdk.dir=$SDK_PATH" > cap-build/android/local.properties
+          SDKM="$SDK_PATH/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDKM" ]; then
+            yes | "$SDKM" --licenses > /dev/null 2>&1 || true
           fi
 
       - name: Build Debug APK
-        working-directory: android
+        working-directory: cap-build/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon --stacktrace
+          ls -lh app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: BajrangFit-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: cap-build/android/app/build/outputs/apk/debug/app-debug.apk
