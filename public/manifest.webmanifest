@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "BajrangFit — 75 Hard Discipline",
+  "short_name": "BajrangFit",
+  "description": "75 Hard Discipline Tracker with daily rules checklist, 1-75 progress grid, water intake ring, and sleep history.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D0B09",
+  "theme_color": "#0D0B09",
+  "categories": ["lifestyle", "productivity"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

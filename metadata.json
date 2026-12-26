@@ -1,0 +1,6 @@
+{
+  "name": "BajrangFit",
+  "description": "Mobile-first 75 Hard Discipline Tracker with daily rules checklist, 1-75 progress grid, water intake ring, and sleep history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

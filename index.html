@@ -1,0 +1,2745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0D0B09">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BajrangFit">
+  <meta name="description" content="BajrangFit — 75 Hard Discipline Tracker for daily rules, water intake, and sleep consistency.">
+  <meta property="og:title" content="BajrangFit — 75 Hard Discipline">
+  <meta property="og:description" content="Daily 75 Hard discipline tracker with rules checklist, 1-75 progress grid, water intake ring, and sleep history.">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF6B00'/%3E%3Cstop offset='100%25' stop-color='%23F5B700'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%231A120B' stroke='%23F5B700' stroke-opacity='0.55' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='url(%23g)' stroke-width='2.4'/%3E%3Ccircle cx='32' cy='7.5' r='2.3' fill='%23F5B700'/%3E%3Cpath d='M32 14 L34.2 19.2 L32 18.6 L29.8 19.2 Z' fill='%23F5B700'/%3E%3Cpath d='M32 19 C37.2 19 40.5 23.2 40.5 28 C40.5 32.8 36.8 36 33.8 36.6 L33.8 46.5 L35.2 46.5 L35.2 48.2 L33.8 48.2 L33.8 51.5 C33.8 52.8 30.2 52.8 30.2 51.5 L30.2 48.2 L28.8 48.2 L28.8 46.5 L30.2 46.5 L30.2 36.6 C27.2 36 23.5 32.8 23.5 28 C23.5 23.2 26.8 19 32 19 Z' fill='url(%23g)'/%3E%3Cline x1='32' y1='20.5' x2='32' y2='35' stroke='%231A120B' stroke-opacity='0.45' stroke-width='1.2'/%3E%3Cpath d='M28 21.5 C26.6 25 26.6 31 28 34.5' fill='none' stroke='%231A120B' stroke-opacity='0.4' stroke-width='1.1'/%3E%3Cpath d='M36 21.5 C37.4 25 37.4 31 36 34.5' fill='none' stroke='%231A120B' stroke-opacity='0.4' stroke-width='1.1'/%3E%3C/svg%3E">
+  <title>BajrangFit — 75 Hard Discipline</title>
+  <style>
+    /* =====================================================================
+       Reset & Base Theme (Obsidian, Saffron & Royal Gold)
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: #0D0B09;
+      color: #F9F5F0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      -webkit-text-size-adjust: 100%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: #0D0B09;
+      background-image:
+        radial-gradient(ellipse 90% 420px at 50% -80px, rgba(255, 107, 0, 0.20), rgba(245, 183, 0, 0.06) 46%, rgba(13, 11, 9, 0) 78%),
+        radial-gradient(circle at 85% 18%, rgba(245, 183, 0, 0.06), rgba(13, 11, 9, 0) 35%);
+      background-repeat: no-repeat;
+      color: #F9F5F0;
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid #F5B700;
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      -webkit-font-feature-settings: "tnum";
+      font-feature-settings: "tnum";
+    }
+
+    /* =====================================================================
+       App Shell (Max 480px centered mobile layout)
+       ===================================================================== */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 14px 16px 96px 16px;
+      padding-top: calc(14px + env(safe-area-inset-top));
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      position: relative;
+    }
+
+    /* =====================================================================
+       Header
+       ===================================================================== */
+    .app-header {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 0 18px 0;
+    }
+
+    .brand {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .logo-box {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 13px;
+      background: #1A120B;
+      border: 1px solid rgba(245, 183, 0, 0.42);
+      box-shadow: 0 4px 18px rgba(255, 107, 0, 0.16), inset 0 1px 0 rgba(245, 183, 0, 0.14);
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+
+    .logo-svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #F5B700;
+      background: linear-gradient(135deg, #FFE28A 0%, #F5B700 50%, #FF6B00 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+    }
+
+    .brand-subtitle {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #A6988A;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .streak-badge {
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 107, 0, 0.18), rgba(245, 183, 0, 0.12));
+      border: 1px solid rgba(255, 107, 0, 0.42);
+      color: #F9F5F0;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 12px rgba(255, 107, 0, 0.14);
+    }
+
+    /* =====================================================================
+       Tab Panels
+       ===================================================================== */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      -webkit-animation: panelIn 0.2s ease-out;
+      animation: panelIn 0.2s ease-out;
+    }
+
+    @-webkit-keyframes panelIn {
+      from { opacity: 0; -webkit-transform: translateY(6px); transform: translateY(6px); }
+      to { opacity: 1; -webkit-transform: translateY(0); transform: translateY(0); }
+    }
+
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       Cards
+       ===================================================================== */
+    .card {
+      background: #17120E;
+      border: 1px solid #2F2318;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(245, 183, 0, 0.05);
+    }
+
+    .card-header {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      color: #F5B700;
+      text-transform: uppercase;
+    }
+
+    .card-meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: #A6988A;
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       Tab 1: Hero Card
+       ===================================================================== */
+    .hero-card {
+      background:
+        radial-gradient(ellipse 85% 130px at 50% 0%, rgba(255, 107, 0, 0.16), rgba(23, 18, 14, 0) 75%),
+        #17120E;
+      border: 1px solid #3A2A1B;
+      text-align: center;
+      padding: 22px 18px 18px 18px;
+    }
+
+    .hero-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #F5B700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .hero-day {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      color: #F9F5F0;
+    }
+
+    .hero-day-total {
+      font-size: 24px;
+      font-weight: 600;
+      color: #A6988A;
+    }
+
+    .hero-progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #241B14;
+      border: 1px solid #2F2318;
+      overflow: hidden;
+      margin: 14px 0 15px 0;
+    }
+
+    .hero-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FF6B00 0%, #F5B700 100%);
+      -webkit-transition: width 0.25s ease;
+      transition: width 0.25s ease;
+    }
+
+    .status-pills {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-justify-content: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .status-pill {
+      -webkit-flex: 1;
+      flex: 1;
+      max-width: 185px;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 999px;
+      background: #201913;
+      border: 1px solid #2F2318;
+      color: #F9F5F0;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      -webkit-transition: border-color 0.15s ease, -webkit-transform 0.12s ease;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .status-pill:active {
+      -webkit-transform: scale(0.97);
+      transform: scale(0.97);
+      border-color: #FF6B00;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 50px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #FF6B00 0%, #F5B700 100%);
+      color: #140D07;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      box-shadow: 0 6px 20px rgba(255, 107, 0, 0.28);
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      gap: 6px;
+      -webkit-transition: opacity 0.15s ease, -webkit-transform 0.12s ease, background 0.18s ease;
+      transition: opacity 0.15s ease, transform 0.12s ease, background 0.18s ease;
+    }
+
+    .btn-primary:active {
+      -webkit-transform: scale(0.985);
+      transform: scale(0.985);
+      opacity: 0.94;
+    }
+
+    .btn-primary.completed {
+      background: rgba(46, 204, 113, 0.12);
+      color: #2ECC71;
+      border: 1.5px solid #2ECC71;
+      box-shadow: 0 4px 16px rgba(46, 204, 113, 0.14);
+    }
+
+    /* =====================================================================
+       Tab 1: Daily Rules Checklist Card
+       ===================================================================== */
+    .rule-input-row {
+      display: -webkit-flex;
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .text-input {
+      -webkit-flex: 1;
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #201913;
+      border: 1px solid #2F2318;
+      color: #F9F5F0;
+      font-size: 14px;
+      outline: none;
+      -webkit-transition: border-color 0.15s ease;
+      transition: border-color 0.15s ease;
+    }
+
+    .text-input::placeholder {
+      color: #7D6F63;
+    }
+
+    .text-input:focus {
+      border-color: #FF6B00;
+    }
+
+    .btn-add-rule {
+      min-height: 44px;
+      padding: 0 15px;
+      border-radius: 12px;
+      background: rgba(255, 107, 0, 0.16);
+      border: 1px solid rgba(255, 107, 0, 0.45);
+      color: #F5B700;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      -webkit-transition: background 0.15s ease, -webkit-transform 0.12s ease;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-add-rule:active {
+      background: rgba(255, 107, 0, 0.28);
+      -webkit-transform: scale(0.97);
+      transform: scale(0.97);
+    }
+
+    .rules-list {
+      list-style: none;
+    }
+
+    .rule-item {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 6px;
+      min-height: 48px;
+      padding: 4px 4px 4px 6px;
+      border-radius: 12px;
+      background: #201913;
+      border: 1px solid #2F2318;
+      margin-bottom: 8px;
+      -webkit-transition: border-color 0.15s ease, opacity 0.15s ease;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .rule-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .rule-item.checked {
+      border-color: rgba(255, 107, 0, 0.32);
+      background: #1B1510;
+    }
+
+    .rule-toggle-area {
+      -webkit-flex: 1;
+      flex: 1;
+      min-width: 0;
+      min-height: 40px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+      padding: 4px;
+    }
+
+    .rule-checkbox {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 7px;
+      border: 1.8px solid #594635;
+      background: #140F0B;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      -webkit-transition: background 0.15s ease, border-color 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .rule-item.checked .rule-checkbox {
+      background: #FF6B00;
+      border-color: #FF6B00;
+    }
+
+    .rule-check-icon {
+      width: 14px;
+      height: 14px;
+      opacity: 0;
+      -webkit-transform: scale(0.75);
+      transform: scale(0.75);
+      -webkit-transition: opacity 0.15s ease, -webkit-transform 0.15s ease;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .rule-item.checked .rule-check-icon {
+      opacity: 1;
+      -webkit-transform: scale(1);
+      transform: scale(1);
+    }
+
+    .rule-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #F9F5F0;
+      word-break: break-word;
+      line-height: 1.35;
+    }
+
+    .rule-item.checked .rule-label {
+      color: #8E8072;
+      text-decoration: line-through;
+    }
+
+    .rule-delete-btn {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 10px;
+      color: #8E8072;
+      font-size: 20px;
+      line-height: 1;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      -webkit-transition: color 0.15s ease, background 0.15s ease;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .rule-delete-btn:hover,
+    .rule-delete-btn:active {
+      color: #E74C3C;
+      background: rgba(231, 76, 60, 0.12);
+    }
+
+    /* =====================================================================
+       Tab 1: 1-75 Progress Grid Card
+       ===================================================================== */
+    .btn-reset-sm {
+      padding: 6px 12px;
+      min-height: 32px;
+      border-radius: 9px;
+      background: rgba(231, 76, 60, 0.12);
+      border: 1px solid rgba(231, 76, 60, 0.42);
+      color: #E74C3C;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      -webkit-transition: background 0.15s ease;
+      transition: background 0.15s ease;
+    }
+
+    .btn-reset-sm:active {
+      background: rgba(231, 76, 60, 0.24);
+    }
+
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      grid-gap: 5px;
+      gap: 5px;
+    }
+
+    .grid-cell {
+      height: 36px;
+      border-radius: 9px;
+      background: #201913;
+      border: 1px solid #2F2318;
+      color: #A6988A;
+      font-size: 12px;
+      font-weight: 700;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-transition: -webkit-transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .grid-cell:active {
+      -webkit-transform: scale(0.92);
+      transform: scale(0.92);
+    }
+
+    .grid-cell.completed {
+      background: linear-gradient(135deg, #FF6B00 0%, #F5B700 100%);
+      border-color: rgba(245, 183, 0, 0.55);
+      color: #140D07;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(255, 107, 0, 0.22);
+    }
+
+    .grid-cell.target {
+      border: 2px solid #F5B700;
+      color: #F9F5F0;
+      box-shadow: 0 0 0 1px rgba(245, 183, 0, 0.25);
+    }
+
+    .grid-cell.completed.target {
+      color: #140D07;
+      border: 2px solid #FFF0B3;
+      box-shadow: 0 0 10px rgba(245, 183, 0, 0.45);
+    }
+
+    .grid-legend {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-size: 11px;
+      color: #A6988A;
+    }
+
+    .grid-legend-items {
+      display: -webkit-flex;
+      display: flex;
+      gap: 12px;
+    }
+
+    .legend-item {
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .legend-swatch.done {
+      background: linear-gradient(135deg, #FF6B00, #F5B700);
+    }
+
+    .legend-swatch.target {
+      background: #201913;
+      border: 1.8px solid #F5B700;
+    }
+
+    /* =====================================================================
+       Tab 2: Water Intake Card
+       ===================================================================== */
+    .water-ring-wrap {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      margin: 6px auto 20px auto;
+    }
+
+    .water-ring-svg {
+      width: 196px;
+      height: 196px;
+      display: block;
+      -webkit-transform: rotate(-90deg);
+      transform: rotate(-90deg);
+    }
+
+    .water-ring-track {
+      fill: none;
+      stroke: #261D16;
+      stroke-width: 14;
+    }
+
+    .water-ring-progress {
+      fill: none;
+      stroke: url(#waterGrad);
+      stroke-width: 14;
+      stroke-linecap: round;
+      -webkit-transition: stroke-dashoffset 0.35s ease-out;
+      transition: stroke-dashoffset 0.35s ease-out;
+    }
+
+    .water-ring-center {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .water-liters {
+      font-size: 32px;
+      font-weight: 800;
+      color: #F9F5F0;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .water-percent {
+      font-size: 13px;
+      font-weight: 600;
+      color: #A6988A;
+      margin-top: 5px;
+    }
+
+    .btn-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-gap: 8px;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn-water-add {
+      min-height: 46px;
+      padding: 10px 6px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(255, 107, 0, 0.16), rgba(245, 183, 0, 0.10));
+      border: 1px solid rgba(255, 107, 0, 0.40);
+      color: #F9F5F0;
+      font-size: 14px;
+      font-weight: 700;
+      -webkit-transition: background 0.15s ease, -webkit-transform 0.12s ease;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-water-add:active {
+      background: linear-gradient(135deg, rgba(255, 107, 0, 0.30), rgba(245, 183, 0, 0.20));
+      -webkit-transform: scale(0.96);
+      transform: scale(0.96);
+    }
+
+    .btn-water-ctrl {
+      min-height: 44px;
+      padding: 9px 6px;
+      border-radius: 12px;
+      background: #201913;
+      border: 1px solid #2F2318;
+      color: #F9F5F0;
+      font-size: 13px;
+      font-weight: 700;
+      -webkit-transition: border-color 0.15s ease, opacity 0.15s ease, -webkit-transform 0.12s ease;
+      transition: border-color 0.15s ease, opacity 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-water-ctrl:active {
+      -webkit-transform: scale(0.96);
+      transform: scale(0.96);
+      border-color: #594635;
+    }
+
+    .btn-water-ctrl:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+
+    .btn-water-ctrl.danger {
+      background: rgba(231, 76, 60, 0.11);
+      border-color: rgba(231, 76, 60, 0.42);
+      color: #E74C3C;
+    }
+
+    .goal-row {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #2A2017;
+    }
+
+    .goal-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #F9F5F0;
+    }
+
+    .number-input {
+      width: 96px;
+      min-height: 42px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: #201913;
+      border: 1px solid #2F2318;
+      color: #F5B700;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      color-scheme: dark;
+      outline: none;
+    }
+
+    .number-input:focus {
+      border-color: #FF6B00;
+    }
+
+    /* Scrollable Lists (Water Log & Sleep History) */
+    .log-list {
+      max-height: 240px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      list-style: none;
+    }
+
+    .log-row {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: #201913;
+      border: 1px solid #2F2318;
+      margin-bottom: 7px;
+    }
+
+    .log-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .log-amount {
+      font-size: 14px;
+      font-weight: 700;
+      color: #F5B700;
+    }
+
+    .log-amount.minus {
+      color: #E74C3C;
+    }
+
+    .log-time {
+      font-size: 12px;
+      font-weight: 600;
+      color: #A6988A;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 14px;
+      font-size: 13px;
+      color: #8E8072;
+      line-height: 1.5;
+      background: #1C1611;
+      border: 1px dashed #2F2318;
+      border-radius: 12px;
+    }
+
+    /* =====================================================================
+       Tab 3: Sleep Tracker Card
+       ===================================================================== */
+    .time-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-gap: 10px;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #A6988A;
+      margin-bottom: 6px;
+    }
+
+    .time-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #201913;
+      border: 1px solid #2F2318;
+      color: #F9F5F0;
+      font-size: 16px;
+      font-weight: 700;
+      color-scheme: dark;
+      outline: none;
+    }
+
+    .time-input:focus {
+      border-color: #FF6B00;
+    }
+
+    .sleep-summary-box {
+      background: #201913;
+      border: 1px solid #2F2318;
+      border-radius: 14px;
+      padding: 16px 14px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .sleep-duration {
+      font-size: 34px;
+      font-weight: 800;
+      color: #F9F5F0;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .sleep-window-note {
+      font-size: 12px;
+      color: #A6988A;
+      margin-top: 4px;
+    }
+
+    .quality-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .quality-badge.optimal {
+      background: rgba(46, 204, 113, 0.14);
+      border: 1px solid rgba(46, 204, 113, 0.45);
+      color: #2ECC71;
+    }
+
+    .quality-badge.fair {
+      background: rgba(245, 183, 0, 0.14);
+      border: 1px solid rgba(245, 183, 0, 0.45);
+      color: #F5B700;
+    }
+
+    .quality-badge.low {
+      background: rgba(231, 76, 60, 0.14);
+      border: 1px solid rgba(231, 76, 60, 0.45);
+      color: #E74C3C;
+    }
+
+    .slider-block {
+      margin-bottom: 18px;
+    }
+
+    .slider-header {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .slider-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #F9F5F0;
+    }
+
+    .slider-value {
+      font-size: 14px;
+      font-weight: 800;
+      color: #F5B700;
+    }
+
+    .range-input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #2A2017;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .range-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FF6B00, #F5B700);
+      border: 2px solid #0D0B09;
+      box-shadow: 0 2px 8px rgba(255, 107, 0, 0.45);
+      cursor: pointer;
+    }
+
+    .range-input::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FF6B00, #F5B700);
+      border: 2px solid #0D0B09;
+      box-shadow: 0 2px 8px rgba(255, 107, 0, 0.45);
+      cursor: pointer;
+    }
+
+    .slider-scale {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #8E8072;
+      margin-top: 6px;
+    }
+
+    /* =====================================================================
+       Tab 3: Last 7 Days Vertical Bar Chart
+       ===================================================================== */
+    .sleep-chart-area {
+      position: relative;
+      padding-top: 22px;
+      padding-bottom: 4px;
+    }
+
+    .sleep-chart-bars {
+      position: relative;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: flex-end;
+      align-items: flex-end;
+      -webkit-justify-content: space-around;
+      justify-content: space-around;
+      gap: 8px;
+      height: 132px;
+      padding: 0 4px;
+      border-bottom: 1px solid #2F2318;
+    }
+
+    .chart-goal-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 1px dashed rgba(245, 183, 0, 0.42);
+      pointer-events: none;
+    }
+
+    .chart-col {
+      -webkit-flex: 1;
+      flex: 1;
+      max-width: 44px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: flex-end;
+      justify-content: flex-end;
+      height: 100%;
+    }
+
+    .chart-val {
+      font-size: 10px;
+      font-weight: 700;
+      color: #F9F5F0;
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+
+    .chart-bar {
+      width: 100%;
+      max-width: 26px;
+      min-height: 6px;
+      border-radius: 7px 7px 3px 3px;
+      background: linear-gradient(180deg, #F5B700 0%, #FF6B00 100%);
+      -webkit-transition: height 0.25s ease;
+      transition: height 0.25s ease;
+    }
+
+    .chart-bar.optimal {
+      background: linear-gradient(180deg, #4FE08A 0%, #2ECC71 100%);
+    }
+
+    .chart-bar.fair {
+      background: linear-gradient(180deg, #FFD34D 0%, #F5B700 100%);
+    }
+
+    .chart-bar.low {
+      background: linear-gradient(180deg, #F16A5C 0%, #E74C3C 100%);
+    }
+
+    .sleep-chart-dates {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-justify-content: space-around;
+      justify-content: space-around;
+      gap: 8px;
+      padding: 7px 4px 0 4px;
+    }
+
+    .chart-date {
+      -webkit-flex: 1;
+      flex: 1;
+      max-width: 44px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: #A6988A;
+      white-space: nowrap;
+    }
+
+    /* Sleep History Item */
+    .sleep-history-left {
+      min-width: 0;
+    }
+
+    .sleep-history-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: #F9F5F0;
+    }
+
+    .sleep-history-window {
+      font-size: 12px;
+      color: #A6988A;
+      margin-top: 2px;
+    }
+
+    .sleep-history-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .sleep-history-hours {
+      font-size: 14px;
+      font-weight: 800;
+      color: #F9F5F0;
+    }
+
+    .sleep-history-quality {
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .sleep-history-quality.optimal { color: #2ECC71; }
+    .sleep-history-quality.fair { color: #F5B700; }
+    .sleep-history-quality.low { color: #E74C3C; }
+
+    /* =====================================================================
+       Fixed Bottom Navigation Bar (3 Tabs)
+       ===================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      -webkit-transform: translateX(-50%);
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(18, 13, 10, 0.96);
+      border-top: 1px solid #2F2318;
+      padding: 6px 8px;
+      padding-bottom: calc(8px + env(safe-area-inset-bottom));
+      z-index: 40;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    .bottom-nav-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-gap: 6px;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      min-height: 52px;
+      border-radius: 13px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      gap: 2px;
+      color: #A6988A;
+      font-size: 11px;
+      font-weight: 700;
+      position: relative;
+      -webkit-transition: color 0.15s ease, background 0.15s ease;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-icon {
+      font-size: 19px;
+      line-height: 1.1;
+    }
+
+    .nav-btn.active {
+      color: #F5B700;
+      background: linear-gradient(180deg, rgba(255, 107, 0, 0.16), rgba(245, 183, 0, 0.06));
+      box-shadow: inset 0 1px 0 rgba(255, 107, 0, 0.38);
+    }
+
+    /* =====================================================================
+       Confirmation Modal
+       ===================================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: rgba(8, 6, 4, 0.78);
+      z-index: 90;
+      padding: 20px;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: -webkit-flex;
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background: #1B1510;
+      border: 1px solid #3C2B1C;
+      border-radius: 18px;
+      padding: 22px 20px 18px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #F9F5F0;
+      margin-bottom: 8px;
+    }
+
+    .modal-message {
+      font-size: 13px;
+      color: #A6988A;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-gap: 10px;
+      gap: 10px;
+    }
+
+    .btn-modal-cancel {
+      min-height: 44px;
+      border-radius: 12px;
+      background: #241B14;
+      border: 1px solid #382A1E;
+      color: #F9F5F0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn-modal-danger {
+      min-height: 44px;
+      border-radius: 12px;
+      background: #E74C3C;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn-modal-cancel:active,
+    .btn-modal-danger:active {
+      opacity: 0.88;
+    }
+
+    /* =====================================================================
+       Subtle Feedback Toast
+       ===================================================================== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(80px + env(safe-area-inset-bottom));
+      -webkit-transform: translateX(-50%) translateY(14px);
+      transform: translateX(-50%) translateY(14px);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #241B14;
+      border: 1px solid rgba(245, 183, 0, 0.48);
+      color: #F9F5F0;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      -webkit-transition: opacity 0.18s ease, -webkit-transform 0.18s ease;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      -webkit-transform: translateX(-50%) translateY(0);
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Install App Banner */
+    .install-banner {
+      display: none;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255, 107, 0, 0.14), rgba(245, 183, 0, 0.08));
+      border: 1px solid rgba(245, 183, 0, 0.36);
+    }
+
+    .install-banner.visible {
+      display: -webkit-flex;
+      display: flex;
+    }
+
+    .install-banner-text {
+      min-width: 0;
+    }
+
+    .install-banner-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #F9F5F0;
+      line-height: 1.25;
+    }
+
+    .install-banner-sub {
+      font-size: 11px;
+      color: #A6988A;
+      margin-top: 2px;
+    }
+
+    .btn-install {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #FF6B00 0%, #F5B700 100%);
+      color: #140D07;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-install:active {
+      opacity: 0.9;
+      -webkit-transform: scale(0.97);
+      transform: scale(0.97);
+    }
+
+    .btn-modal-single {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #FF6B00 0%, #F5B700 100%);
+      color: #140D07;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    /* Small screen tightening */
+    @media (max-width: 360px) {
+      .app-shell { padding-left: 12px; padding-right: 12px; }
+      .progress-grid { grid-gap: 4px; gap: 4px; }
+      .grid-cell { height: 32px; font-size: 11px; border-radius: 7px; }
+      .hero-day { font-size: 35px; }
+      .brand-title { font-size: 19px; }
+      .streak-badge { padding: 6px 10px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-box" aria-hidden="true">
+          <svg class="logo-svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FF6B00"></stop>
+                <stop offset="100%" stop-color="#F5B700"></stop>
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="18.5" fill="none" stroke="url(#logoGrad)" stroke-width="2.1"></circle>
+            <circle cx="24" cy="5.5" r="2" fill="#F5B700"></circle>
+            <path d="M24 10.2 L25.8 14.3 L24 13.7 L22.2 14.3 Z" fill="#F5B700"></path>
+            <path d="M24 14 C28.2 14 31 17.3 31 21.3 C31 25.2 28 27.9 25.4 28.4 L25.4 36.2 L26.7 36.2 L26.7 37.7 L25.4 37.7 L25.4 40.2 C25.4 41.2 22.6 41.2 22.6 40.2 L22.6 37.7 L21.3 37.7 L21.3 36.2 L22.6 36.2 L22.6 28.4 C20 27.9 17 25.2 17 21.3 C17 17.3 19.8 14 24 14 Z" fill="url(#logoGrad)"></path>
+            <line x1="24" y1="15.4" x2="24" y2="27.2" stroke="#1A120B" stroke-opacity="0.48" stroke-width="1.05"></line>
+            <path d="M20.7 16.3 C19.5 19.1 19.5 23.6 20.7 26.4" fill="none" stroke="#1A120B" stroke-opacity="0.42" stroke-width="0.95"></path>
+            <path d="M27.3 16.3 C28.5 19.1 28.5 23.6 27.3 26.4" fill="none" stroke="#1A120B" stroke-opacity="0.42" stroke-width="0.95"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">BajrangFit</div>
+          <div class="brand-subtitle">75 HARD DISCIPLINE</div>
+        </div>
+      </div>
+      <div class="streak-badge tabular" id="streakBadge">🔥 0 Day Streak</div>
+    </header>
+
+    <!-- TAB 1: 75 HARD (Home) -->
+    <main>
+      <section class="tab-panel active" id="panel-hard" role="tabpanel" aria-label="75 Hard">
+        <!-- Hero Card -->
+        <div class="card hero-card">
+          <div class="hero-label">75 HARD CHALLENGE</div>
+          <div class="hero-day tabular" id="heroDayText">Day 1 <span class="hero-day-total">/ 75</span></div>
+          <div class="hero-progress-track" aria-hidden="true">
+            <div class="hero-progress-fill" id="heroProgressFill"></div>
+          </div>
+          <div class="status-pills">
+            <button type="button" class="status-pill tabular" id="heroWaterPill">💧 0.0 / 4.0 L</button>
+            <button type="button" class="status-pill tabular" id="heroSleepPill">😴 0.0 hrs</button>
+          </div>
+          <button type="button" class="btn-primary" id="heroCompleteBtn">Mark Day 1 Complete ✓</button>
+        </div>
+
+        <!-- Daily Rules Checklist Card -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">DAILY RULES CHECKLIST</h2>
+            <span class="card-meta tabular" id="rulesCounter">0 / 3</span>
+          </div>
+          <form class="rule-input-row" id="addRuleForm" autocomplete="off">
+            <input type="text" class="text-input" id="newRuleInput" placeholder="Add a daily rule..." maxlength="80" aria-label="New daily rule">
+            <button type="submit" class="btn-add-rule" id="addRuleBtn">+ Rule</button>
+          </form>
+          <ul class="rules-list" id="rulesList"></ul>
+        </div>
+
+        <!-- 1-75 Progress Grid Card -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">1–75 PROGRESS GRID</h2>
+            <button type="button" class="btn-reset-sm" id="resetGridBtn">Reset</button>
+          </div>
+          <div class="progress-grid" id="progressGrid" aria-label="1 to 75 progress grid"></div>
+          <div class="grid-legend">
+            <span class="tabular" id="gridDoneCount">0 / 75 completed</span>
+            <div class="grid-legend-items">
+              <span class="legend-item"><span class="legend-swatch done"></span>Done</span>
+              <span class="legend-item"><span class="legend-swatch target"></span>Target</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: WATER -->
+      <section class="tab-panel" id="panel-water" role="tabpanel" aria-label="Water">
+        <!-- Daily Water Intake Card -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">DAILY WATER INTAKE</h2>
+            <span class="card-meta tabular" id="waterRemainingText">4.0 L left</span>
+          </div>
+          <div class="water-ring-wrap">
+            <svg class="water-ring-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="waterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FF6B00"></stop>
+                  <stop offset="100%" stop-color="#F5B700"></stop>
+                </linearGradient>
+              </defs>
+              <circle class="water-ring-track" cx="100" cy="100" r="82"></circle>
+              <circle class="water-ring-progress" id="waterRingProgress" cx="100" cy="100" r="82"></circle>
+            </svg>
+            <div class="water-ring-center">
+              <div class="water-liters tabular" id="waterLitersText">0.00 L</div>
+              <div class="water-percent tabular" id="waterPercentText">0% of 4.0 L</div>
+            </div>
+          </div>
+
+          <div class="btn-grid-3">
+            <button type="button" class="btn-water-add" id="addWater250">+250 ml</button>
+            <button type="button" class="btn-water-add" id="addWater500">+500 ml</button>
+            <button type="button" class="btn-water-add" id="addWater1000">+1 L</button>
+          </div>
+          <div class="btn-grid-3">
+            <button type="button" class="btn-water-ctrl" id="subWater250">-250 ml</button>
+            <button type="button" class="btn-water-ctrl" id="undoWaterBtn">Undo</button>
+            <button type="button" class="btn-water-ctrl danger" id="resetWaterBtn">Reset</button>
+          </div>
+
+          <div class="goal-row">
+            <label class="goal-label" for="waterGoalInput">Daily Goal (Liters)</label>
+            <input type="number" class="number-input tabular" id="waterGoalInput" step="0.5" min="1" max="10" value="4.0">
+          </div>
+        </div>
+
+        <!-- Today's Water Log Card -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">TODAY'S WATER LOG</h2>
+            <span class="card-meta tabular" id="waterLogCount">0 entries</span>
+          </div>
+          <div id="waterLogContainer"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SLEEP -->
+      <section class="tab-panel" id="panel-sleep" role="tabpanel" aria-label="Sleep">
+        <!-- Sleep Tracker Card -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">SLEEP TRACKER</h2>
+            <span class="card-meta" id="sleepTodayStatus">Not saved today</span>
+          </div>
+          <div class="time-grid">
+            <div>
+              <label class="field-label" for="bedtimeInput">Bedtime</label>
+              <input type="time" class="time-input tabular" id="bedtimeInput" value="22:00">
+            </div>
+            <div>
+              <label class="field-label" for="wakeupInput">Wake-up</label>
+              <input type="time" class="time-input tabular" id="wakeupInput" value="06:00">
+            </div>
+          </div>
+
+          <div class="sleep-summary-box">
+            <div class="sleep-duration tabular" id="sleepDurationText">8.0 hrs</div>
+            <div class="sleep-window-note tabular" id="sleepWindowNote">22:00 – 06:00</div>
+            <div class="quality-badge optimal" id="sleepQualityBadge">Optimal</div>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-header">
+              <label class="slider-title" for="sleepGoalSlider">Target Sleep Goal</label>
+              <span class="slider-value tabular" id="sleepGoalValue">8.0 hrs</span>
+            </div>
+            <input type="range" class="range-input" id="sleepGoalSlider" min="5" max="10" step="0.5" value="8">
+            <div class="slider-scale tabular">
+              <span>5.0 hrs</span>
+              <span>7.5 hrs</span>
+              <span>10.0 hrs</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" id="saveSleepBtn">Save Tonight's Sleep</button>
+        </div>
+
+        <!-- Last 7 Days Card -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">LAST 7 DAYS</h2>
+            <span class="card-meta tabular" id="sleepAvgText">Last 7 records</span>
+          </div>
+          <div id="sleepChartContainer"></div>
+        </div>
+
+        <!-- Sleep History Card -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">SLEEP HISTORY</h2>
+            <span class="card-meta tabular" id="sleepHistoryCount">0 records</span>
+          </div>
+          <div id="sleepHistoryContainer"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-btn active" data-tab="hard" aria-pressed="true">
+        <span class="nav-icon" aria-hidden="true">🔥</span>
+        <span>75 Hard</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="water" aria-pressed="false">
+        <span class="nav-icon" aria-hidden="true">💧</span>
+        <span>Water</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="sleep" aria-pressed="false">
+        <span class="nav-icon" aria-hidden="true">😴</span>
+        <span>Sleep</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-box">
+      <h3 class="modal-title" id="confirmModalTitle">Reset 75 Hard?</h3>
+      <p class="modal-message" id="confirmModalMessage">This will clear all completed days in your 1–75 progress grid and reset your streak to 0.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-cancel" id="modalCancelBtn">Cancel</button>
+        <button type="button" class="btn-modal-danger" id="modalConfirmBtn">Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install Guide Modal (iOS Safari) -->
+  <div class="modal-backdrop" id="iosInstallModal" role="dialog" aria-modal="true" aria-labelledby="iosInstallTitle">
+    <div class="modal-box">
+      <h3 class="modal-title" id="iosInstallTitle">Install BajrangFit</h3>
+      <p class="modal-message">Tap the <strong>Share</strong> button in your browser toolbar, then choose <strong>Add to Home Screen</strong> to launch BajrangFit fullscreen like an app.</p>
+      <button type="button" class="btn-modal-single" id="iosInstallCloseBtn">Close</button>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div class="toast" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "bajrangfit_state_v1";
+      var RING_RADIUS = 82;
+      var RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+
+      var DEFAULT_RULES = [
+        { id: "rule_default_1", text: "Complete daily discipline task" },
+        { id: "rule_default_2", text: "Reach daily water goal" },
+        { id: "rule_default_3", text: "Sleep on time" }
+      ];
+
+      function pad2(n) {
+        return n < 10 ? "0" + n : "" + n;
+      }
+
+      function getTodayKey() {
+        var now = new Date();
+        return now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate());
+      }
+
+      function getCurrentTimeStr() {
+        var now = new Date();
+        return pad2(now.getHours()) + ":" + pad2(now.getMinutes());
+      }
+
+      function formatShortDate(dateKey) {
+        var parts = String(dateKey || "").split("-");
+        if (parts.length === 3) {
+          return parts[1] + "-" + parts[2];
+        }
+        return dateKey;
+      }
+
+      function cloneObj(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function escapeHtml(text) {
+        return String(text)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function clampNumber(val, minVal, maxVal, fallback) {
+        var num = parseFloat(val);
+        if (isNaN(num) || !isFinite(num)) {
+          return fallback;
+        }
+        if (num < minVal) {
+          return minVal;
+        }
+        if (num > maxVal) {
+          return maxVal;
+        }
+        return num;
+      }
+
+      function createDefaultState() {
+        return {
+          completedDays: {},
+          lastCompletedDay: 0,
+          lastCompletedDate: "",
+          rules: cloneObj(DEFAULT_RULES),
+          ruleChecksByDate: {},
+          waterGoalLiters: 4.0,
+          waterLogsByDate: {},
+          sleepBedtime: "22:00",
+          sleepWakeup: "06:00",
+          sleepGoalHours: 8.0,
+          sleepHistory: []
+        };
+      }
+
+      function normalizeState(raw) {
+        var base = createDefaultState();
+        if (!raw || typeof raw !== "object") {
+          return base;
+        }
+
+        if (raw.completedDays && typeof raw.completedDays === "object") {
+          for (var d = 1; d <= 75; d++) {
+            if (raw.completedDays[String(d)] === true) {
+              base.completedDays[String(d)] = true;
+            }
+          }
+        }
+
+        var lcd = parseInt(raw.lastCompletedDay, 10);
+        if (!isNaN(lcd) && lcd >= 1 && lcd <= 75) {
+          base.lastCompletedDay = lcd;
+        }
+        if (typeof raw.lastCompletedDate === "string") {
+          base.lastCompletedDate = raw.lastCompletedDate;
+        }
+
+        if (Object.prototype.toString.call(raw.rules) === "[object Array]") {
+          var cleanRules = [];
+          for (var r = 0; r < raw.rules.length; r++) {
+            var item = raw.rules[r];
+            if (item && typeof item.text === "string" && item.text.replace(/^\s+|\s+$/g, "").length > 0) {
+              cleanRules.push({
+                id: typeof item.id === "string" && item.id ? item.id : "rule_" + r + "_" + Date.now(),
+                text: item.text.replace(/^\s+|\s+$/g, "")
+              });
+            }
+          }
+          base.rules = cleanRules;
+        }
+
+        if (raw.ruleChecksByDate && typeof raw.ruleChecksByDate === "object") {
+          base.ruleChecksByDate = cloneObj(raw.ruleChecksByDate);
+        }
+
+        base.waterGoalLiters = Math.round(clampNumber(raw.waterGoalLiters, 1, 10, 4.0) * 10) / 10;
+
+        if (raw.waterLogsByDate && typeof raw.waterLogsByDate === "object") {
+          base.waterLogsByDate = cloneObj(raw.waterLogsByDate);
+        }
+
+        if (typeof raw.sleepBedtime === "string" && /^\d{2}:\d{2}$/.test(raw.sleepBedtime)) {
+          base.sleepBedtime = raw.sleepBedtime;
+        }
+        if (typeof raw.sleepWakeup === "string" && /^\d{2}:\d{2}$/.test(raw.sleepWakeup)) {
+          base.sleepWakeup = raw.sleepWakeup;
+        }
+
+        base.sleepGoalHours = Math.round(clampNumber(raw.sleepGoalHours, 5, 10, 8.0) * 2) / 2;
+
+        if (Object.prototype.toString.call(raw.sleepHistory) === "[object Array]") {
+          var cleanHistory = [];
+          for (var s = 0; s < raw.sleepHistory.length; s++) {
+            var rec = raw.sleepHistory[s];
+            if (rec && typeof rec.date === "string" && typeof rec.bedtime === "string" && typeof rec.wakeup === "string") {
+              var hrs = clampNumber(rec.hours, 0, 24, 0);
+              cleanHistory.push({
+                date: rec.date,
+                bedtime: rec.bedtime,
+                wakeup: rec.wakeup,
+                hours: Math.round(hrs * 10) / 10
+              });
+            }
+          }
+          base.sleepHistory = cleanHistory;
+        }
+
+        return base;
+      }
+
+      function loadState() {
+        try {
+          var stored = window.localStorage.getItem(STORAGE_KEY);
+          if (stored) {
+            var parsed = JSON.parse(stored);
+            return normalizeState(parsed);
+          }
+        } catch (err) {
+          return createDefaultState();
+        }
+        return createDefaultState();
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Storage quota or private mode fallback
+        }
+      }
+
+      /* ===================================================================
+         State & DOM References
+         =================================================================== */
+      var state = loadState();
+      var activeTab = "hard";
+      var activeModalAction = null;
+      var toastHideHandle = null;
+
+      var dom = {
+        streakBadge: document.getElementById("streakBadge"),
+        heroDayText: document.getElementById("heroDayText"),
+        heroProgressFill: document.getElementById("heroProgressFill"),
+        heroWaterPill: document.getElementById("heroWaterPill"),
+        heroSleepPill: document.getElementById("heroSleepPill"),
+        heroCompleteBtn: document.getElementById("heroCompleteBtn"),
+        rulesCounter: document.getElementById("rulesCounter"),
+        addRuleForm: document.getElementById("addRuleForm"),
+        newRuleInput: document.getElementById("newRuleInput"),
+        rulesList: document.getElementById("rulesList"),
+        resetGridBtn: document.getElementById("resetGridBtn"),
+        progressGrid: document.getElementById("progressGrid"),
+        gridDoneCount: document.getElementById("gridDoneCount"),
+        waterRemainingText: document.getElementById("waterRemainingText"),
+        waterRingProgress: document.getElementById("waterRingProgress"),
+        waterLitersText: document.getElementById("waterLitersText"),
+        waterPercentText: document.getElementById("waterPercentText"),
+        addWater250: document.getElementById("addWater250"),
+        addWater500: document.getElementById("addWater500"),
+        addWater1000: document.getElementById("addWater1000"),
+        subWater250: document.getElementById("subWater250"),
+        undoWaterBtn: document.getElementById("undoWaterBtn"),
+        resetWaterBtn: document.getElementById("resetWaterBtn"),
+        waterGoalInput: document.getElementById("waterGoalInput"),
+        waterLogCount: document.getElementById("waterLogCount"),
+        waterLogContainer: document.getElementById("waterLogContainer"),
+        sleepTodayStatus: document.getElementById("sleepTodayStatus"),
+        bedtimeInput: document.getElementById("bedtimeInput"),
+        wakeupInput: document.getElementById("wakeupInput"),
+        sleepDurationText: document.getElementById("sleepDurationText"),
+        sleepWindowNote: document.getElementById("sleepWindowNote"),
+        sleepQualityBadge: document.getElementById("sleepQualityBadge"),
+        sleepGoalSlider: document.getElementById("sleepGoalSlider"),
+        sleepGoalValue: document.getElementById("sleepGoalValue"),
+        saveSleepBtn: document.getElementById("saveSleepBtn"),
+        sleepAvgText: document.getElementById("sleepAvgText"),
+        sleepChartContainer: document.getElementById("sleepChartContainer"),
+        sleepHistoryCount: document.getElementById("sleepHistoryCount"),
+        sleepHistoryContainer: document.getElementById("sleepHistoryContainer"),
+        confirmModal: document.getElementById("confirmModal"),
+        confirmModalTitle: document.getElementById("confirmModalTitle"),
+        confirmModalMessage: document.getElementById("confirmModalMessage"),
+        modalCancelBtn: document.getElementById("modalCancelBtn"),
+        modalConfirmBtn: document.getElementById("modalConfirmBtn"),
+        toastBanner: document.getElementById("toastBanner")
+      };
+
+      var navButtons = document.querySelectorAll(".nav-btn");
+      var tabPanels = {
+        hard: document.getElementById("panel-hard"),
+        water: document.getElementById("panel-water"),
+        sleep: document.getElementById("panel-sleep")
+      };
+
+      /* ===================================================================
+         Toast & Modal Helpers
+         =================================================================== */
+      function showToast(message) {
+        dom.toastBanner.textContent = message;
+        dom.toastBanner.className = "toast show";
+        if (toastHideHandle) {
+          window.clearTimeout(toastHideHandle);
+        }
+        toastHideHandle = window.setTimeout(function () {
+          dom.toastBanner.className = "toast";
+        }, 2100);
+      }
+
+      function openConfirmModal(title, message, confirmLabel, actionFn) {
+        dom.confirmModalTitle.textContent = title;
+        dom.confirmModalMessage.textContent = message;
+        dom.modalConfirmBtn.textContent = confirmLabel;
+        activeModalAction = actionFn;
+        dom.confirmModal.className = "modal-backdrop open";
+      }
+
+      function closeConfirmModal() {
+        dom.confirmModal.className = "modal-backdrop";
+        activeModalAction = null;
+      }
+
+      /* ===================================================================
+         Calculations (Days, Streak, Water, Sleep)
+         =================================================================== */
+      function getCompletedCount() {
+        var count = 0;
+        for (var d = 1; d <= 75; d++) {
+          if (state.completedDays[String(d)] === true) {
+            count++;
+          }
+        }
+        return count;
+      }
+
+      function getHighestCompletedDay() {
+        for (var d = 75; d >= 1; d--) {
+          if (state.completedDays[String(d)] === true) {
+            return d;
+          }
+        }
+        return 0;
+      }
+
+      function getFirstIncompleteDay() {
+        for (var d = 1; d <= 75; d++) {
+          if (state.completedDays[String(d)] !== true) {
+            return d;
+          }
+        }
+        return 75;
+      }
+
+      function getCurrentTargetDay() {
+        var today = getTodayKey();
+        if (
+          state.lastCompletedDate === today &&
+          state.lastCompletedDay >= 1 &&
+          state.lastCompletedDay <= 75 &&
+          state.completedDays[String(state.lastCompletedDay)] === true
+        ) {
+          return state.lastCompletedDay;
+        }
+        return getFirstIncompleteDay();
+      }
+
+      function getCurrentStreak() {
+        var highest = getHighestCompletedDay();
+        if (highest === 0) {
+          return 0;
+        }
+        var streak = 0;
+        for (var d = highest; d >= 1; d--) {
+          if (state.completedDays[String(d)] === true) {
+            streak++;
+          } else {
+            break;
+          }
+        }
+        return streak;
+      }
+
+      function getTodayWaterLogs() {
+        var today = getTodayKey();
+        var list = state.waterLogsByDate[today];
+        if (Object.prototype.toString.call(list) !== "[object Array]") {
+          return [];
+        }
+        return list;
+      }
+
+      function getTodayWaterMl() {
+        var logs = getTodayWaterLogs();
+        var total = 0;
+        for (var i = 0; i < logs.length; i++) {
+          var amt = parseInt(logs[i].amountMl, 10);
+          if (!isNaN(amt)) {
+            total += amt;
+          }
+        }
+        return total < 0 ? 0 : total;
+      }
+
+      function parseTimeMinutes(timeStr) {
+        if (typeof timeStr !== "string") {
+          return 0;
+        }
+        var parts = timeStr.split(":");
+        if (parts.length !== 2) {
+          return 0;
+        }
+        var h = parseInt(parts[0], 10);
+        var m = parseInt(parts[1], 10);
+        if (isNaN(h) || isNaN(m)) {
+          return 0;
+        }
+        return h * 60 + m;
+      }
+
+      function calculateSleepHours(bedtime, wakeup) {
+        var bedMin = parseTimeMinutes(bedtime);
+        var wakeMin = parseTimeMinutes(wakeup);
+        var diff = wakeMin - bedMin;
+        if (diff < 0) {
+          diff += 1440;
+        }
+        return Math.round((diff / 60) * 10) / 10;
+      }
+
+      function getSleepQuality(hours, goalHours) {
+        if (hours >= goalHours - 0.5) {
+          return { key: "optimal", label: "Optimal" };
+        }
+        if (hours >= 6.0) {
+          return { key: "fair", label: "Fair" };
+        }
+        return { key: "low", label: "Low" };
+      }
+
+      function getTodaySleepRecord() {
+        var today = getTodayKey();
+        for (var i = 0; i < state.sleepHistory.length; i++) {
+          if (state.sleepHistory[i].date === today) {
+            return state.sleepHistory[i];
+          }
+        }
+        return null;
+      }
+
+      function getSortedSleepHistoryDesc() {
+        var copy = cloneObj(state.sleepHistory);
+        copy.sort(function (a, b) {
+          if (a.date < b.date) { return 1; }
+          if (a.date > b.date) { return -1; }
+          return 0;
+        });
+        return copy;
+      }
+
+      /* ===================================================================
+         Render Functions
+         =================================================================== */
+      function renderHeaderAndHero() {
+        var streak = getCurrentStreak();
+        var completedCount = getCompletedCount();
+        var currentDay = getCurrentTargetDay();
+        var isCurrentComplete = state.completedDays[String(currentDay)] === true;
+        var waterLiters = getTodayWaterMl() / 1000;
+        var todaySleep = getTodaySleepRecord();
+        var sleepHrs = todaySleep ? todaySleep.hours : 0;
+
+        dom.streakBadge.textContent = "🔥 " + streak + " Day Streak";
+        dom.heroDayText.innerHTML = "Day " + currentDay + ' <span class="hero-day-total">/ 75</span>';
+        dom.heroProgressFill.style.width = Math.round((completedCount / 75) * 100) + "%";
+
+        dom.heroWaterPill.textContent = "💧 " + waterLiters.toFixed(1) + " / " + state.waterGoalLiters.toFixed(1) + " L";
+        dom.heroSleepPill.textContent = "😴 " + sleepHrs.toFixed(1) + " hrs";
+
+        if (isCurrentComplete) {
+          dom.heroCompleteBtn.textContent = "Day " + currentDay + " Completed ✓";
+          dom.heroCompleteBtn.className = "btn-primary completed";
+        } else {
+          dom.heroCompleteBtn.textContent = "Mark Day " + currentDay + " Complete ✓";
+          dom.heroCompleteBtn.className = "btn-primary";
+        }
+      }
+
+      function renderRules() {
+        var today = getTodayKey();
+        var checks = state.ruleChecksByDate[today];
+        if (!checks || typeof checks !== "object") {
+          checks = {};
+        }
+
+        var checkedCount = 0;
+        var total = state.rules.length;
+        var html = "";
+
+        if (total === 0) {
+          dom.rulesList.innerHTML = '<li class="empty-state">No rules yet. Add your first daily rule above.</li>';
+        } else {
+          for (var i = 0; i < total; i++) {
+            var rule = state.rules[i];
+            var isChecked = checks[rule.id] === true;
+            if (isChecked) {
+              checkedCount++;
+            }
+            html +=
+              '<li class="rule-item' + (isChecked ? " checked" : "") + '">' +
+                '<button type="button" class="rule-toggle-area" data-action="toggle-rule" data-id="' + escapeHtml(rule.id) + '" aria-pressed="' + (isChecked ? "true" : "false") + '">' +
+                  '<span class="rule-checkbox" aria-hidden="true">' +
+                    '<svg class="rule-check-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+                      '<path d="M3.2 8.2L6.5 11.5L12.8 4.8" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"></path>' +
+                    '</svg>' +
+                  '</span>' +
+                  '<span class="rule-label">' + escapeHtml(rule.text) + '</span>' +
+                '</button>' +
+                '<button type="button" class="rule-delete-btn" data-action="delete-rule" data-id="' + escapeHtml(rule.id) + '" aria-label="Delete rule">×</button>' +
+              '</li>';
+          }
+          dom.rulesList.innerHTML = html;
+        }
+
+        dom.rulesCounter.textContent = checkedCount + " / " + total;
+      }
+
+      function renderProgressGrid() {
+        var currentDay = getCurrentTargetDay();
+        var completedCount = getCompletedCount();
+        var html = "";
+
+        for (var d = 1; d <= 75; d++) {
+          var classes = "grid-cell tabular";
+          if (state.completedDays[String(d)] === true) {
+            classes += " completed";
+          }
+          if (d === currentDay) {
+            classes += " target";
+          }
+          html += '<button type="button" class="' + classes + '" data-day="' + d + '" aria-label="Day ' + d + (state.completedDays[String(d)] === true ? ' completed' : '') + '">' + d + '</button>';
+        }
+
+        dom.progressGrid.innerHTML = html;
+        dom.gridDoneCount.textContent = completedCount + " / 75 completed";
+      }
+
+      function renderWater() {
+        var logs = getTodayWaterLogs();
+        var totalMl = getTodayWaterMl();
+        var totalLiters = totalMl / 1000;
+        var goalLiters = state.waterGoalLiters;
+        var goalMl = goalLiters * 1000;
+        var rawRatio = goalMl > 0 ? totalMl / goalMl : 0;
+        var clampedRatio = rawRatio > 1 ? 1 : (rawRatio < 0 ? 0 : rawRatio);
+        var displayPct = Math.round(rawRatio * 100);
+        var remaining = goalLiters - totalLiters;
+
+        dom.waterRingProgress.setAttribute("stroke-dasharray", String(RING_CIRCUMFERENCE));
+        dom.waterRingProgress.setAttribute("stroke-dashoffset", String(RING_CIRCUMFERENCE * (1 - clampedRatio)));
+
+        dom.waterLitersText.textContent = totalLiters.toFixed(2) + " L";
+        dom.waterPercentText.textContent = displayPct + "% of " + goalLiters.toFixed(1) + " L";
+
+        if (remaining <= 0) {
+          dom.waterRemainingText.textContent = "Goal reached ✓";
+          dom.waterRemainingText.style.color = "#2ECC71";
+        } else {
+          dom.waterRemainingText.textContent = remaining.toFixed(1) + " L left";
+          dom.waterRemainingText.style.color = "#A6988A";
+        }
+
+        if (document.activeElement !== dom.waterGoalInput) {
+          dom.waterGoalInput.value = goalLiters.toFixed(1);
+        }
+
+        dom.subWater250.disabled = totalMl <= 0;
+        dom.undoWaterBtn.disabled = logs.length === 0;
+        dom.resetWaterBtn.disabled = logs.length === 0;
+
+        dom.waterLogCount.textContent = logs.length + (logs.length === 1 ? " entry" : " entries");
+
+        if (logs.length === 0) {
+          dom.waterLogContainer.innerHTML = '<div class="empty-state">No water entries logged today.<br>Use the quick-add buttons above to begin.</div>';
+        } else {
+          var html = '<ul class="log-list">';
+          for (var i = logs.length - 1; i >= 0; i--) {
+            var entry = logs[i];
+            var amt = parseInt(entry.amountMl, 10) || 0;
+            var amtLabel = "";
+            if (amt === 1000) {
+              amtLabel = "+1 L";
+            } else if (amt > 0) {
+              amtLabel = "+" + amt + " ml";
+            } else {
+              amtLabel = amt + " ml";
+            }
+            html +=
+              '<li class="log-row">' +
+                '<span class="log-amount tabular' + (amt < 0 ? " minus" : "") + '">' + escapeHtml(amtLabel) + '</span>' +
+                '<span class="log-time tabular">' + escapeHtml(entry.time || "") + '</span>' +
+              '</li>';
+          }
+          html += '</ul>';
+          dom.waterLogContainer.innerHTML = html;
+        }
+      }
+
+      function renderSleepSummary() {
+        var hours = calculateSleepHours(state.sleepBedtime, state.sleepWakeup);
+        var quality = getSleepQuality(hours, state.sleepGoalHours);
+        var todayRecord = getTodaySleepRecord();
+
+        dom.sleepDurationText.textContent = hours.toFixed(1) + " hrs";
+        dom.sleepWindowNote.textContent = state.sleepBedtime + " – " + state.sleepWakeup;
+        dom.sleepQualityBadge.textContent = quality.label;
+        dom.sleepQualityBadge.className = "quality-badge " + quality.key;
+        dom.sleepGoalValue.textContent = state.sleepGoalHours.toFixed(1) + " hrs";
+
+        if (todayRecord) {
+          dom.sleepTodayStatus.textContent = "Saved today";
+          dom.sleepTodayStatus.style.color = "#2ECC71";
+        } else {
+          dom.sleepTodayStatus.textContent = "Not saved today";
+          dom.sleepTodayStatus.style.color = "#A6988A";
+        }
+      }
+
+      function renderSleepChartAndHistory() {
+        var desc = getSortedSleepHistoryDesc();
+        dom.sleepHistoryCount.textContent = desc.length + (desc.length === 1 ? " record" : " records");
+
+        if (desc.length === 0) {
+          dom.sleepAvgText.textContent = "Last 7 records";
+          dom.sleepChartContainer.innerHTML = '<div class="empty-state">No sleep records saved yet.<br>Save tonight\'s sleep to see your 7-day trend.</div>';
+          dom.sleepHistoryContainer.innerHTML = '<div class="empty-state">Your saved sleep history will appear here.</div>';
+          return;
+        }
+
+        // Up to last 7 records, chronological left-to-right
+        var recent = desc.slice(0, 7).reverse();
+        var maxScale = 10;
+        var sumHours = 0;
+
+        for (var i = 0; i < recent.length; i++) {
+          sumHours += recent[i].hours;
+          if (recent[i].hours > maxScale) {
+            maxScale = Math.ceil(recent[i].hours);
+          }
+        }
+
+        var avgHours = sumHours / recent.length;
+        dom.sleepAvgText.textContent = "Avg " + avgHours.toFixed(1) + " hrs";
+
+        var goalPct = (state.sleepGoalHours / maxScale) * 100;
+        if (goalPct > 100) { goalPct = 100; }
+
+        var barsHtml = '<div class="sleep-chart-area"><div class="sleep-chart-bars">';
+        barsHtml += '<div class="chart-goal-line" style="bottom:' + goalPct.toFixed(1) + '%;"></div>';
+
+        var datesHtml = '<div class="sleep-chart-dates">';
+
+        for (var j = 0; j < recent.length; j++) {
+          var item = recent[j];
+          var heightPct = maxScale > 0 ? Math.max(5, Math.min(100, (item.hours / maxScale) * 100)) : 5;
+          var q = getSleepQuality(item.hours, state.sleepGoalHours);
+          barsHtml +=
+            '<div class="chart-col">' +
+              '<span class="chart-val tabular">' + item.hours.toFixed(1) + 'h</span>' +
+              '<div class="chart-bar ' + q.key + '" style="height:' + heightPct.toFixed(1) + '%;"></div>' +
+            '</div>';
+          datesHtml += '<span class="chart-date tabular">' + escapeHtml(formatShortDate(item.date)) + '</span>';
+        }
+
+        barsHtml += '</div>' + datesHtml + '</div></div>';
+        dom.sleepChartContainer.innerHTML = barsHtml;
+
+        // Scrollable Sleep History (newest first)
+        var historyHtml = '<ul class="log-list">';
+        for (var k = 0; k < desc.length; k++) {
+          var rec = desc[k];
+          var recQ = getSleepQuality(rec.hours, state.sleepGoalHours);
+          historyHtml +=
+            '<li class="log-row">' +
+              '<div class="sleep-history-left">' +
+                '<div class="sleep-history-date tabular">' + escapeHtml(rec.date) + '</div>' +
+                '<div class="sleep-history-window tabular">' + escapeHtml(rec.bedtime) + ' – ' + escapeHtml(rec.wakeup) + '</div>' +
+              '</div>' +
+              '<div class="sleep-history-right">' +
+                '<div class="sleep-history-hours tabular">' + rec.hours.toFixed(1) + ' hrs</div>' +
+                '<div class="sleep-history-quality ' + recQ.key + '">' + recQ.label + '</div>' +
+              '</div>' +
+            '</li>';
+        }
+        historyHtml += '</ul>';
+        dom.sleepHistoryContainer.innerHTML = historyHtml;
+      }
+
+      function renderAll() {
+        renderHeaderAndHero();
+        renderRules();
+        renderProgressGrid();
+        renderWater();
+        renderSleepSummary();
+        renderSleepChartAndHistory();
+      }
+
+      /* ===================================================================
+         Actions & Mutations
+         =================================================================== */
+      function switchTab(tabName) {
+        if (!tabPanels[tabName]) {
+          return;
+        }
+        activeTab = tabName;
+        for (var key in tabPanels) {
+          if (Object.prototype.hasOwnProperty.call(tabPanels, key)) {
+            tabPanels[key].className = key === tabName ? "tab-panel active" : "tab-panel";
+          }
+        }
+        for (var i = 0; i < navButtons.length; i++) {
+          var btn = navButtons[i];
+          var isActive = btn.getAttribute("data-tab") === tabName;
+          btn.className = isActive ? "nav-btn active" : "nav-btn";
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        }
+        renderHeaderAndHero();
+        if (tabName === "water") {
+          renderWater();
+        } else if (tabName === "sleep") {
+          renderSleepSummary();
+          renderSleepChartAndHistory();
+        } else {
+          renderRules();
+          renderProgressGrid();
+        }
+      }
+
+      function toggleDay(dayNum) {
+        var key = String(dayNum);
+        var today = getTodayKey();
+        if (state.completedDays[key] === true) {
+          delete state.completedDays[key];
+          if (state.lastCompletedDay === dayNum && state.lastCompletedDate === today) {
+            state.lastCompletedDay = 0;
+            state.lastCompletedDate = "";
+          }
+        } else {
+          state.completedDays[key] = true;
+          state.lastCompletedDay = dayNum;
+          state.lastCompletedDate = today;
+        }
+        saveState();
+        renderHeaderAndHero();
+        renderProgressGrid();
+      }
+
+      function addWaterEntry(amountMl) {
+        var today = getTodayKey();
+        var currentTotal = getTodayWaterMl();
+        var delta = amountMl;
+
+        if (delta < 0) {
+          if (currentTotal <= 0) {
+            return;
+          }
+          if (currentTotal + delta < 0) {
+            delta = -currentTotal;
+          }
+        }
+
+        if (Object.prototype.toString.call(state.waterLogsByDate[today]) !== "[object Array]") {
+          state.waterLogsByDate[today] = [];
+        }
+
+        state.waterLogsByDate[today].push({
+          id: "w_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+          amountMl: delta,
+          time: getCurrentTimeStr()
+        });
+
+        saveState();
+        renderWater();
+        renderHeaderAndHero();
+      }
+
+      function undoWaterEntry() {
+        var today = getTodayKey();
+        var logs = state.waterLogsByDate[today];
+        if (Object.prototype.toString.call(logs) === "[object Array]" && logs.length > 0) {
+          logs.pop();
+          saveState();
+          renderWater();
+          renderHeaderAndHero();
+        }
+      }
+
+      function resetWaterToday() {
+        var today = getTodayKey();
+        state.waterLogsByDate[today] = [];
+        saveState();
+        renderWater();
+        renderHeaderAndHero();
+        showToast("Today's water log cleared");
+      }
+
+      function saveSleepToday() {
+        var today = getTodayKey();
+        var hours = calculateSleepHours(state.sleepBedtime, state.sleepWakeup);
+        var updated = false;
+
+        for (var i = 0; i < state.sleepHistory.length; i++) {
+          if (state.sleepHistory[i].date === today) {
+            state.sleepHistory[i].bedtime = state.sleepBedtime;
+            state.sleepHistory[i].wakeup = state.sleepWakeup;
+            state.sleepHistory[i].hours = hours;
+            updated = true;
+            break;
+          }
+        }
+
+        if (!updated) {
+          state.sleepHistory.push({
+            date: today,
+            bedtime: state.sleepBedtime,
+            wakeup: state.sleepWakeup,
+            hours: hours
+          });
+        }
+
+        saveState();
+        renderSleepSummary();
+        renderSleepChartAndHistory();
+        renderHeaderAndHero();
+        showToast(updated ? "Today's sleep updated" : "Sleep saved for today");
+      }
+
+      /* ===================================================================
+         Event Listeners
+         =================================================================== */
+      // Bottom navigation
+      for (var i = 0; i < navButtons.length; i++) {
+        navButtons[i].addEventListener("click", function () {
+          switchTab(this.getAttribute("data-tab"));
+        });
+      }
+
+      // Hero quick-jump pills
+      dom.heroWaterPill.addEventListener("click", function () {
+        switchTab("water");
+      });
+
+      dom.heroSleepPill.addEventListener("click", function () {
+        switchTab("sleep");
+      });
+
+      // Hero Mark Day Complete toggle button
+      dom.heroCompleteBtn.addEventListener("click", function () {
+        var day = getCurrentTargetDay();
+        var wasDone = state.completedDays[String(day)] === true;
+        toggleDay(day);
+        showToast(wasDone ? "Day " + day + " unmarked" : "Day " + day + " completed ✓");
+      });
+
+      // Add Rule form
+      dom.addRuleForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var raw = dom.newRuleInput.value || "";
+        var text = raw.replace(/^\s+|\s+$/g, "");
+        if (!text) {
+          return;
+        }
+        state.rules.push({
+          id: "rule_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+          text: text
+        });
+        dom.newRuleInput.value = "";
+        saveState();
+        renderRules();
+      });
+
+      // Delegated clicks on rules checklist
+      dom.rulesList.addEventListener("click", function (e) {
+        var target = e.target;
+        while (target && target !== dom.rulesList) {
+          var action = target.getAttribute("data-action");
+          if (action) {
+            var id = target.getAttribute("data-id");
+            if (action === "toggle-rule" && id) {
+              var today = getTodayKey();
+              if (!state.ruleChecksByDate[today] || typeof state.ruleChecksByDate[today] !== "object") {
+                state.ruleChecksByDate[today] = {};
+              }
+              state.ruleChecksByDate[today][id] = state.ruleChecksByDate[today][id] !== true;
+              saveState();
+              renderRules();
+            } else if (action === "delete-rule" && id) {
+              var nextRules = [];
+              for (var r = 0; r < state.rules.length; r++) {
+                if (state.rules[r].id !== id) {
+                  nextRules.push(state.rules[r]);
+                }
+              }
+              state.rules = nextRules;
+              saveState();
+              renderRules();
+            }
+            return;
+          }
+          target = target.parentNode;
+        }
+      });
+
+      // Delegated clicks on 1-75 progress grid
+      dom.progressGrid.addEventListener("click", function (e) {
+        var target = e.target;
+        while (target && target !== dom.progressGrid) {
+          var dayAttr = target.getAttribute("data-day");
+          if (dayAttr) {
+            var dayNum = parseInt(dayAttr, 10);
+            if (!isNaN(dayNum) && dayNum >= 1 && dayNum <= 75) {
+              toggleDay(dayNum);
+            }
+            return;
+          }
+          target = target.parentNode;
+        }
+      });
+
+      // Reset 75 Hard button -> confirmation modal
+      dom.resetGridBtn.addEventListener("click", function () {
+        openConfirmModal(
+          "Reset 75 Hard?",
+          "This will clear all completed days in your 1–75 progress grid and reset your streak to 0.",
+          "Reset All",
+          function () {
+            state.completedDays = {};
+            state.lastCompletedDay = 0;
+            state.lastCompletedDate = "";
+            saveState();
+            renderHeaderAndHero();
+            renderProgressGrid();
+            showToast("75 Hard progress reset");
+          }
+        );
+      });
+
+      // Water quick-add & controls
+      dom.addWater250.addEventListener("click", function () { addWaterEntry(250); });
+      dom.addWater500.addEventListener("click", function () { addWaterEntry(500); });
+      dom.addWater1000.addEventListener("click", function () { addWaterEntry(1000); });
+      dom.subWater250.addEventListener("click", function () { addWaterEntry(-250); });
+      dom.undoWaterBtn.addEventListener("click", undoWaterEntry);
+      dom.resetWaterBtn.addEventListener("click", function () {
+        openConfirmModal(
+          "Reset Today's Water?",
+          "This will remove all water entries logged for today.",
+          "Reset",
+          resetWaterToday
+        );
+      });
+
+      dom.waterGoalInput.addEventListener("input", function () {
+        var parsed = parseFloat(this.value);
+        if (!isNaN(parsed) && parsed >= 1 && parsed <= 10) {
+          state.waterGoalLiters = Math.round(parsed * 10) / 10;
+          saveState();
+          renderWater();
+          renderHeaderAndHero();
+        }
+      });
+
+      dom.waterGoalInput.addEventListener("change", function () {
+        state.waterGoalLiters = Math.round(clampNumber(this.value, 1, 10, 4.0) * 10) / 10;
+        this.value = state.waterGoalLiters.toFixed(1);
+        saveState();
+        renderWater();
+        renderHeaderAndHero();
+      });
+
+      // Sleep controls
+      dom.bedtimeInput.value = state.sleepBedtime;
+      dom.wakeupInput.value = state.sleepWakeup;
+      dom.sleepGoalSlider.value = String(state.sleepGoalHours);
+
+      dom.bedtimeInput.addEventListener("input", function () {
+        if (/^\d{2}:\d{2}$/.test(this.value)) {
+          state.sleepBedtime = this.value;
+          saveState();
+          renderSleepSummary();
+        }
+      });
+
+      dom.bedtimeInput.addEventListener("change", function () {
+        if (/^\d{2}:\d{2}$/.test(this.value)) {
+          state.sleepBedtime = this.value;
+          saveState();
+          renderSleepSummary();
+        }
+      });
+
+      dom.wakeupInput.addEventListener("input", function () {
+        if (/^\d{2}:\d{2}$/.test(this.value)) {
+          state.sleepWakeup = this.value;
+          saveState();
+          renderSleepSummary();
+        }
+      });
+
+      dom.wakeupInput.addEventListener("change", function () {
+        if (/^\d{2}:\d{2}$/.test(this.value)) {
+          state.sleepWakeup = this.value;
+          saveState();
+          renderSleepSummary();
+        }
+      });
+
+      dom.sleepGoalSlider.addEventListener("input", function () {
+        state.sleepGoalHours = Math.round(clampNumber(this.value, 5, 10, 8.0) * 2) / 2;
+        saveState();
+        renderSleepSummary();
+        renderSleepChartAndHistory();
+      });
+
+      dom.saveSleepBtn.addEventListener("click", saveSleepToday);
+
+      // Modal events
+      dom.modalCancelBtn.addEventListener("click", closeConfirmModal);
+      dom.modalConfirmBtn.addEventListener("click", function () {
+        var fn = activeModalAction;
+        closeConfirmModal();
+        if (typeof fn === "function") {
+          fn();
+        }
+      });
+
+      dom.confirmModal.addEventListener("click", function (e) {
+        if (e.target === dom.confirmModal) {
+          closeConfirmModal();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if ((e.key === "Escape" || e.keyCode === 27) && dom.confirmModal.className.indexOf("open") !== -1) {
+          closeConfirmModal();
+        }
+      });
+
+      // Refresh date-dependent views if app resumes on a new day
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) {
+          renderAll();
+        }
+      });
+
+      // PWA Offline Service Worker & In-App Install Prompt (ES5-safe)
+      var deferredInstallPrompt = null;
+      var installBanner = document.createElement("div");
+      installBanner.className = "install-banner";
+      installBanner.id = "installBanner";
+      installBanner.innerHTML =
+        '<div class="install-banner-text">' +
+          '<div class="install-banner-title">Install BajrangFit App</div>' +
+          '<div class="install-banner-sub">Works offline on your home screen</div>' +
+        '</div>' +
+        '<button type="button" class="btn-install" id="installAppBtn">Install</button>';
+
+      var mainEl = document.querySelector("main");
+      if (mainEl && mainEl.parentNode) {
+        mainEl.parentNode.insertBefore(installBanner, mainEl);
+      }
+
+      var installAppBtn = document.getElementById("installAppBtn");
+      var iosInstallModal = document.getElementById("iosInstallModal");
+      var iosInstallCloseBtn = document.getElementById("iosInstallCloseBtn");
+
+      function isRunningStandalone() {
+        var mq = false;
+        try {
+          mq = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+        } catch (err) {
+          mq = false;
+        }
+        return mq || window.navigator.standalone === true;
+      }
+
+      function isIOSDevice() {
+        var ua = (window.navigator.userAgent || "").toLowerCase();
+        return /iphone|ipad|ipod/.test(ua);
+      }
+
+      if (!isRunningStandalone() && isIOSDevice()) {
+        installBanner.className = "install-banner visible";
+      }
+
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (!isRunningStandalone()) {
+          installBanner.className = "install-banner visible";
+        }
+      });
+
+      window.addEventListener("appinstalled", function () {
+        deferredInstallPrompt = null;
+        installBanner.className = "install-banner";
+        showToast("BajrangFit installed ✓");
+      });
+
+      if (installAppBtn) {
+        installAppBtn.addEventListener("click", function () {
+          if (deferredInstallPrompt && typeof deferredInstallPrompt.prompt === "function") {
+            deferredInstallPrompt.prompt();
+            if (deferredInstallPrompt.userChoice && typeof deferredInstallPrompt.userChoice.then === "function") {
+              deferredInstallPrompt.userChoice.then(function (choice) {
+                if (choice && choice.outcome === "accepted") {
+                  installBanner.className = "install-banner";
+                }
+                deferredInstallPrompt = null;
+              });
+            }
+          } else if (isIOSDevice() && iosInstallModal) {
+            iosInstallModal.className = "modal-backdrop open";
+          }
+        });
+      }
+
+      if (iosInstallCloseBtn && iosInstallModal) {
+        iosInstallCloseBtn.addEventListener("click", function () {
+          iosInstallModal.className = "modal-backdrop";
+        });
+        iosInstallModal.addEventListener("click", function (e) {
+          if (e.target === iosInstallModal) {
+            iosInstallModal.className = "modal-backdrop";
+          }
+        });
+      }
+
+      if (
+        "serviceWorker" in window.navigator &&
+        (window.location.protocol === "https:" || window.location.protocol === "http:")
+      ) {
+        window.addEventListener("load", function () {
+          try {
+            window.navigator.serviceWorker.register("/sw.js").catch(function () {
+              // Silent fallback when SW registration is restricted
+            });
+          } catch (err) {
+            // Silent fallback in older WebViews
+          }
+        });
+      }
+
+      window.addEventListener("offline", function () {
+        showToast("Offline mode — saved on device");
+      });
+
+      // Initial render
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
